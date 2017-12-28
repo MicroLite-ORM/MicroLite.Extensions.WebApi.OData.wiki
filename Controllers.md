@@ -2,13 +2,14 @@ The MicroLite WebApi OData Extension adds support for OData Queries by providing
 
 If you want to enable it, simply derive your controller from the `MicroLiteODataApiController<T>` class:
 
+Note that it is recommended to use the route prefix 'odata' over 'api' for OData controllers.
+
 ```csharp
-public class CustomerODataController : MicroLiteODataApiController<Customer, int>
+[RoutePrefix("odata")]
+public class ProductODataController : MicroLiteODataApiController<Product, int>
 {
-    public Task<HttpResponseMessage> Get(ODataQueryOptions queryOptions)
-    {
-        return this.GetEntityResponseAsync(queryOptions);
-    }
+    [HttpGet, Route("Products")] // The Route should match the entity set name defined in the Entity Data Model
+    public Task<HttpResponseMessage> Get(ODataQueryOptions queryOptions) => this.GetEntityResponseAsync(queryOptions);
 }
 ```
 
@@ -24,15 +25,15 @@ The following query options are currently supported:
 * $count
 * $format
 
-Assume the following simple Customer class which we want to use with the `CustomerODataController`:
+Assume the following simple Product class which we want to use with the `ProductODataController`:
 
 ```csharp
-public class Customer
+public class Product
 {
-    public int CustomerId { get; set; }
-    public string Forename { get; set; }
-    public string Surname { get; set; }
-    public DateTime Joined { get; set; }
+    public int ProductId { get; set; }
+    public string Name { get; set; }
+    public decimal Price { get; set; }
+    public DateTime ReleaseDate { get; set; }
 }
 ```
 
@@ -41,13 +42,13 @@ public class Customer
 $select – this allows you to limit which properties are returned in the query, if no $select value is specified, all properties will be included. Property names must be cased correctly.
 
 ```
-URI: /odata/customer?$select=CustomerId,Forename,Surname
+URI: /odata/products?$select=ProductId,Name,Price
 ```
 
 would return results such as:
 
 ```json
-[{ "CustomerId": 1, "Forename": "John", "Surname": "Smith" }, { "CustomerId": 2, "Forename": "Joe", "Surname": "Bloggs" } ]
+[{ "ProductId": 1, "Name": "Milk", "Price": 1.15 }, { "ProductId": 2, "Name": "Bread", "Price": 0.65 } ]
 ```
 
 This means that the result set won’t contain properties that you have not specified so you won’t get default values returned in property values which haven’t been retrieved from the database and makes the response payload smaller.
@@ -56,9 +57,9 @@ This means that the result set won’t contain properties that you have not spec
 
 $filter - this allows you to constrain the results returned based upon specified predicates, if no $filter value is specified, all results will be returned (up to the maximum supported by the controller).
 
-Return all customers with the surname Smith who joined after 1st Jan 2010:
+Return all products released after 1st Jan 2010:
 ```
-URI /odata/customer?$filter=Joined gt datetime'2010-01-01' and Surname eq 'Smith'
+URI /odata/products?$filter=Released gt 2010-01-01
 ```
 
 MicroLite.Extensions.WebApi.OData currently supports the following filter options:
@@ -89,7 +90,7 @@ MicroLite.Extensions.WebApi.OData currently supports the following filter option
 
 ##### String Functions
 
-- [x] substringof
+- [x] contains
 - [x] endswith
 - [x] startswith
 - [ ] length
@@ -125,16 +126,16 @@ MicroLite.Extensions.WebApi.OData currently supports the following filter option
 
 $skip and $top can be used to constrain the number of results returned to implement paging:
 ```
-URI /odata/customer?$skip=50&$top=50
+URI /odata/products?$skip=50&$top=50
 ```
 
 ### $orderby
 
 $orderby – this allows you to specify how the results are ordered in the result set.
 
-Sort by Surname ascending and then within each Surname, Joind date descending:
+Sort by Name ascending and then within each Name, ReleaseDate descending:
 ```
-URI /odata/customer?$orderby=Surname, Joined desc
+URI /odata/products?$orderby=Name,ReleaseDate desc
 ```
 
 If not specified, the order will default to ascending. If specified, the order must be asc or desc
@@ -145,12 +146,12 @@ $count – allows you to ask the results to be returned along with a total count
 
 Include in the results a property called count which contains the total number of results:
 ```
-URI /odata/customer?$count=true
+URI /odata/products?$count=true
 ```
 
 Do not include a count in the results – this is the default behaviour if not specified:
 ```
-URI /odata/customer?$count=false
+URI /odata/products?$count=false
 ```
 
 The query options can be combined to filter results however you like, BUT each option may only appear once.
@@ -161,12 +162,12 @@ $format – allows you to override the format the data should be returned in reg
 
 regardless of the content-type header value, return the results in JSON:
 ```
-URI /odata/customer?$format=json
+URI /odata/products?$format=json
 ```
 
 regardless of the content-type header value, return the results in XML:
 ```
-URI /odata/customer?$format=xml
+URI /odata/products?$format=xml
 ```
 
 ## Validating Queries
@@ -176,7 +177,7 @@ You can validate the types of query which can be executed against a controller b
 They can be specified exclusive of each other and the $top value can be validated by the `ValidationSettings` in the controller.
 
 ```csharp
-public CustomerODataController()
+public ProductODataController()
 {
     // MaxTop will default to 50 if not otherwise specified & will be used to limit the max value 
     // allowed in $top or constrain the results if no $top is specified in the OData query.
