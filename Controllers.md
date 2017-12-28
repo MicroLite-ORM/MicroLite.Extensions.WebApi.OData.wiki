@@ -1,31 +1,4 @@
-The MicroLite WebApi OData Extension adds support for OData Queries by providing the `MicroLiteODataApiController<T>`.
-
-If you want to enable it, simply derive your controller from the `MicroLiteODataApiController<T>` class:
-
-Note that it is recommended to use the route prefix 'odata' over 'api' for OData controllers.
-
-```csharp
-[RoutePrefix("odata")]
-public class ProductODataController : MicroLiteODataApiController<Product, int>
-{
-    [HttpGet, Route("Products")] // The Route should match the entity set name defined in the Entity Data Model
-    public Task<HttpResponseMessage> Get(ODataQueryOptions queryOptions) => this.GetEntityResponseAsync(queryOptions);
-}
-```
-
-## OData Query Support
-
-The following query options are currently supported:
-
-* $select
-* $filter
-* $skip
-* $top
-* $orderby
-* $count
-* $format
-
-Assume the following simple Product class which we want to use with the `ProductODataController`:
+Assume the following simple Product class which we want to query using OData 4.0:
 
 ```csharp
 public class Product
@@ -36,6 +9,90 @@ public class Product
     public DateTime ReleaseDate { get; set; }
 }
 ```
+
+The MicroLite WebApi OData Extension adds support for OData Queries by providing the `MicroLiteODataApiController<T>`.
+
+If you want to enable it, simply derive your controller from the `MicroLiteODataApiController<T>` class:
+
+```csharp
+[RoutePrefix("odata")]
+public class ProductODataController : MicroLiteODataApiController<Product, int>
+{
+}
+```
+
+_Note that it is recommended to use the route prefix 'odata' over 'api' for OData controllers._
+
+## Collection Count
+
+This will allow you to call `GET http://myservice/odata/Products/$count` which will return the raw integer value of the total number of Products. It is opt-in, add the following method to any controller which you want `/$count` for (this is different to the `$count=true` in the OData Query Options below).
+
+```csharp
+[HttpGet, Route("Products/$count")]
+public Task<HttpResponseMessage> Count() => this.GetCountResponseAsync();
+```
+
+Example Response:
+
+> 125
+
+## Single entity by ID
+
+This will allow you to call `GET http://myservice/odata/Products(1)` which will return the entity values (or a 404 if no record exists with the requested ID).
+
+```csharp
+[HttpGet, Route("Products({int:id})")]
+public Task<HttpResponseMessage> Get(int id) => this.GetEntityResponseAsync(id);
+```
+
+Example Response:
+
+> { "ProductId": 1, "Name": "Milk", "Price": 1.15, "ReleaseDate": "2012-04-15T00:00:00.0" }
+
+## Single entity property
+
+This will allow you to call `GET http://myservice/odata/Products(1)/Price` which will return the entity property (or a 404 if no record exists with the requested ID, or a 400 if the property name does not exist).
+
+```csharp
+[HttpGet, Route("Products({int:id})/{propertyName}")]
+public Task<HttpResponseMessage> GetProperty(int id, string propertyName) => this.GetEntityPropertyResponseAsync(id);
+```
+
+Example Response:
+
+> { "value": 1.15 }
+
+## Single entity property value
+
+This will allow you to call `GET http://myservice/odata/Products(1)/Price/$value` which will return the property value (or a 404 if no record exists with the requested ID, or a 400 if the property name does not exist).
+
+```csharp
+[HttpGet, Route("Products({int:id})/{propertyName}/$value")]
+public Task<HttpResponseMessage> GetPropertyValue(int id, string propertyName) => this.GetEntityPropertyValueResponseAsync(id);
+```
+
+Example Response:
+
+> 1.15
+
+## Query Support
+
+Add the following method to your controller:
+
+```csharp
+[HttpGet, Route("Products")] // The Route should match the entity set name defined in the Entity Data Model
+public Task<HttpResponseMessage> Get(ODataQueryOptions queryOptions) => this.GetEntityResponseAsync(queryOptions);
+```
+
+The following query options are currently supported:
+
+* $select
+* $filter
+* $skip
+* $top
+* $orderby
+* $count
+* $format
 
 ### $select
 
@@ -186,5 +243,3 @@ public ProductODataController()
 ```
 
 You can also specify the `AllowedFunctions` and `AllowedQueryOptions`. By default, all supported functions and query options are allowed.
-
-Also read the [WebApi OData filtering](http://microliteorm.wordpress.com/2013/09/06/webapi-odata-filtering/) page on the blog to see how to specify the data type for values in an OData query.
