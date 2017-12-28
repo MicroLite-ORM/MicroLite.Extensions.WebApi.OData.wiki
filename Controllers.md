@@ -21,7 +21,7 @@ public class ProductODataController : MicroLiteODataApiController<Product, int>
 }
 ```
 
-_Note that it is recommended to use the route prefix 'odata' over 'api' for OData controllers._
+_Note that it is required to use the route prefix 'odata' over 'api' for OData controllers._
 
 ## Collection Count
 
