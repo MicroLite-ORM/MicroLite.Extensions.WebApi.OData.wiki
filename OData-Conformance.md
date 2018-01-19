@@ -4,13 +4,14 @@ In order to conform to the OData Minimal conformance level, a service:
 
 - [X] 1. MUST publish a service document at the service root (section 11.1.1) see [Service Document](https://github.com/TrevorPilley/MicroLite.Extensions.WebApi.OData/wiki/Service-Document)
 - [X] 2. MUST return data according to at least one of the OData defined formats (section 7)
-* JSON - Full
-* XML - TODO
+* - [ ] Atom
+* - [X] JSON
+* - [ ] XML
 - [X] 3. MUST support server-driven paging when returning partial results (section 11.2.5.7)
 - [X] 4. MUST return the appropriate OData-Version header (section 8.1.5)
 - [ ] 5. MUST conform to the semantics the following headers, or fail the request
-* 5.1. Accept (section 8.2.1)
-* 5.2. OData-MaxVersion (section 8.2.7)
+* - [ ] 5.1. Accept (section 8.2.1)
+* - [X] 5.2. OData-MaxVersion (section 8.2.7)
 - [ ] 6. MUST follow OData guidelines for extensibility (section 6 and all subsections)
 - [ ] 7. MUST successfully parse the request according to [OData-ABNF] for any supported system query string options and either follow the specification or return 501 Not Implemented (section 9.3.1) for any unsupported functionality (section 0)
 - [ ] 8. MUST expose only data types defined in [OData-CSDL]
