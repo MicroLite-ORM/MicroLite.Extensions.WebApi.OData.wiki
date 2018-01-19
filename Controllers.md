@@ -55,7 +55,7 @@ This will allow you to call `GET http://myservice/odata/Products(1)/Price` which
 
 ```csharp
 [HttpGet, Route("Products({int:id})/{propertyName}")]
-public Task<HttpResponseMessage> GetProperty(int id, string propertyName) => this.GetEntityPropertyResponseAsync(id);
+public Task<HttpResponseMessage> GetProperty(int id, string propertyName) => this.GetEntityPropertyResponseAsync(id, propertyName);
 ```
 
 Example Response:
@@ -68,7 +68,7 @@ This will allow you to call `GET http://myservice/odata/Products(1)/Price/$value
 
 ```csharp
 [HttpGet, Route("Products({int:id})/{propertyName}/$value")]
-public Task<HttpResponseMessage> GetPropertyValue(int id, string propertyName) => this.GetEntityPropertyValueResponseAsync(id);
+public Task<HttpResponseMessage> GetPropertyValue(int id, string propertyName) => this.GetEntityPropertyValueResponseAsync(id, propertyName);
 ```
 
 Example Response:
