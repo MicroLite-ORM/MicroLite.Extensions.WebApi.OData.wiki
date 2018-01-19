@@ -41,7 +41,7 @@ Example Response:
 This will allow you to call `GET http://myservice/odata/Products(1)` which will return the entity values (or a 404 if no record exists with the requested ID).
 
 ```csharp
-[HttpGet, Route("Products({int:id})")]
+[HttpGet, Route("Products({id:int})")]
 public Task<HttpResponseMessage> Get(int id) => this.GetEntityResponseAsync(id);
 ```
 
@@ -54,7 +54,7 @@ Example Response:
 This will allow you to call `GET http://myservice/odata/Products(1)/Price` which will return the entity property (or a 404 if no record exists with the requested ID, or a 400 if the property name does not exist).
 
 ```csharp
-[HttpGet, Route("Products({int:id})/{propertyName}")]
+[HttpGet, Route("Products({id:int})/{propertyName}")]
 public Task<HttpResponseMessage> GetProperty(int id, string propertyName) => this.GetEntityPropertyResponseAsync(id, propertyName);
 ```
 
@@ -67,7 +67,7 @@ Example Response:
 This will allow you to call `GET http://myservice/odata/Products(1)/Price/$value` which will return the property value (or a 404 if no record exists with the requested ID, or a 400 if the property name does not exist).
 
 ```csharp
-[HttpGet, Route("Products({int:id})/{propertyName}/$value")]
+[HttpGet, Route("Products({id:int})/{propertyName}/$value")]
 public Task<HttpResponseMessage> GetPropertyValue(int id, string propertyName) => this.GetEntityPropertyValueResponseAsync(id, propertyName);
 ```
 
