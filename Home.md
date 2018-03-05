@@ -17,11 +17,14 @@ public static class WebApiConfig
 {
     public static void Register(HttpConfiguration config)
     {
-        // Build the OData Entity Data Model first
-        var entityDataModelBuilder = new EntityDataModelBuilder();
-        entityDataModelBuilder.RegisterEntitySet<Category>("Categories", x => x.Name);
-        entityDataModelBuilder.RegisterEntitySet<Product>("Products", x => x.Name);
-        entityDataModelBuilder.BuildModel();
+        // Wire-up OData and define the Entity Data Model
+        config.UseOData(entityDataModelBuilder =>
+        {
+            entityDataModelBuilder.RegisterEntitySet<Category>("Categories", x => x.Name);
+            entityDataModelBuilder.RegisterEntitySet<Employee>("Employees", x => x.EmailAddress);
+            entityDataModelBuilder.RegisterEntitySet<Order>("Orders", x => x.OrderId);
+            entityDataModelBuilder.RegisterEntitySet<Product>("Products", x => x.Name);
+        });
 
         // Use Attribute Mapping for the OData controllers
         config.MapHttpAttributeRoutes();
