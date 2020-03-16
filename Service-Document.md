@@ -1,1 +1,1 @@
-The service document is provided by the [Net.Http.WebApi.OData](https://github.com/TrevorPilley/Net.Http.WebApi.OData) library, further information can be found in the [Wiki](https://github.com/TrevorPilley/Net.Http.WebApi.OData/wiki/Service-Document)
+The service document is provided by the [Net.Http.WebApi.OData](https://github.com/Net-Http-OData/Net.Http.WebApi.OData) library, further information can be found in the [Wiki](https://github.com/Net-Http-OData/Net.Http.WebApi.OData/wiki/Service-Document)
