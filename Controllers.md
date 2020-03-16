@@ -10,7 +10,7 @@ public class Product
 }
 ```
 
-The MicroLite WebApi OData Extension adds support for OData Queries by providing the `MicroLiteODataApiController<T>`.
+The MicroLite WebApi OData Extension adds support for OData Queries by providing the `MicroLiteODataApiController<TEntity, TEntityKey>`.
 
 If you want to enable it, simply derive your controller from the `MicroLiteODataApiController<TEntity, TEntityKey>` class:
 
