@@ -1,0 +1,1 @@
+The metadata document is provided by the [Net.Http.OData](https://github.com/Net-Http-OData/Net.Http.OData) library, further information can be found in the [Wiki](https://github.com/Net-Http-OData/Net.Http.WebApi.OData/wiki/Metadata-Document)
