@@ -12,7 +12,7 @@ public class Product
 
 The MicroLite WebApi OData Extension adds support for OData Queries by providing the `MicroLiteODataApiController<T>`.
 
-If you want to enable it, simply derive your controller from the `MicroLiteODataApiController<T>` class:
+If you want to enable it, simply derive your controller from the `MicroLiteODataApiController<TEntity, TEntityKey>` class:
 
 ```csharp
 [RoutePrefix("odata")]
@@ -29,7 +29,8 @@ This will allow you to call `GET http://myservice/odata/Products/$count` which w
 
 ```csharp
 [HttpGet, Route("Products/$count")]
-public Task<HttpResponseMessage> Count() => this.GetCountResponseAsync();
+public Task<IHttpActionResult> Count()
+    => this.GetCountResponseAsync();
 ```
 
 Example Response:
@@ -42,7 +43,8 @@ This will allow you to call `GET http://myservice/odata/Products(1)` which will 
 
 ```csharp
 [HttpGet, Route("Products({id:int})")]
-public Task<HttpResponseMessage> Get(int id) => this.GetEntityResponseAsync(id);
+public Task<IHttpActionResult> Get(int id)
+    => this.GetEntityResponseAsync(id);
 ```
 
 Example Response:
@@ -55,7 +57,8 @@ This will allow you to call `GET http://myservice/odata/Products(1)/Price` which
 
 ```csharp
 [HttpGet, Route("Products({id:int})/{propertyName}")]
-public Task<HttpResponseMessage> GetProperty(int id, string propertyName) => this.GetEntityPropertyResponseAsync(id, propertyName);
+public Task<IHttpActionResult> GetProperty(int id, string propertyName)
+    => this.GetEntityPropertyResponseAsync(id, propertyName);
 ```
 
 Example Response:
@@ -81,7 +84,8 @@ Add the following method to your controller:
 
 ```csharp
 [HttpGet, Route("Products")] // The Route should match the entity set name defined in the Entity Data Model
-public Task<HttpResponseMessage> Get(ODataQueryOptions queryOptions) => this.GetEntityResponseAsync(queryOptions);
+public Task<IHttpActionResult> Get(ODataQueryOptions queryOptions)
+    => this.GetEntityResponseAsync(queryOptions);
 ```
 
 The following query options are currently supported:
@@ -152,7 +156,6 @@ MicroLite.Extensions.WebApi.OData currently supports the following filter option
 - [x] startswith
 - [ ] length
 - [ ] indexof
-- [x] replace
 - [x] substring
 - [x] tolower
 - [x] toupper
@@ -220,11 +223,6 @@ $format – allows you to override the format the data should be returned in reg
 regardless of the content-type header value, return the results in JSON:
 ```
 URI /odata/products?$format=json
-```
-
-regardless of the content-type header value, return the results in XML:
-```
-URI /odata/products?$format=xml
 ```
 
 ## Validating Queries
