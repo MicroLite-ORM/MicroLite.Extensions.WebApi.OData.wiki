@@ -127,23 +127,24 @@ MicroLite.Extensions.WebApi.OData currently supports the following filter option
 
 ##### Logical Operators
 
-- [x] eq
-- [x] ne
-- [x] gt
-- [x] ge
-- [x] lt
-- [x] le
 - [x] and
-- [x] or
+- [x] eq
+- [x] ge
+- [x] gt
+- [x] has _(from 7.1.0)_
+- [x] le
+- [x] lt
+- [x] ne
 - [x] not
+- [x] or
 
 ##### Arithmetic Operators
 
 - [x] add
-- [x] sub
-- [x] mul
 - [x] div
 - [x] mod
+- [x] mul
+- [x] sub
 
 #### Grouping Operators
 
@@ -151,36 +152,42 @@ MicroLite.Extensions.WebApi.OData currently supports the following filter option
 
 ##### String Functions
 
+- [x] concat _(from 7.1.0)_
 - [x] contains
 - [x] endswith
-- [x] startswith
-- [ ] length
 - [ ] indexof
+- [ ] length
+- [x] startswith
 - [x] substring
 - [x] tolower
 - [x] toupper
 - [x] trim
-- [ ] concat
 
 ##### Date Functions
 
-- [x] year
-- [x] month
+- [ ] date
 - [x] day
+- [ ] fractionalseconds
 - [ ] hour
+- [ ] maxdatetime
+- [ ] mindatetime
 - [ ] minute
+- [x] month
+- [x] now _(from 7.1.0)_
 - [ ] second
+- [ ] totaloffsetminutes
+- [x] year
 
 ##### Math Functions
 
-- [x] round
-- [x] floor
 - [x] ceiling
+- [x] floor
+- [x] round
 
 ##### Type Functions
 
-- [ ] IsOf
 - [ ] Cast
+- [ ] IsOf
 
 ### $skip/$top
 
