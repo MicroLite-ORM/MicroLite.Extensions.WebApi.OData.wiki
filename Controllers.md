@@ -186,8 +186,8 @@ MicroLite.Extensions.WebApi.OData currently supports the following filter option
 
 ##### Type Functions
 
-- [ ] Cast
-- [ ] IsOf
+- [ ] cast
+- [ ] isof
 
 ### $skip/$top
 
